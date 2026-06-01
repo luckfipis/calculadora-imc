@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="card-header">
+      <div class="logo-icon" aria-hidden="true">⊕</div>
+      <h1>Calculadora de <span>IMC</span></h1>
+      <p class="subtitle">Índice de Massa Corporal</p>
+    </header>
+
+    <section class="card-body">
+
+      <div class="inputs-row">
+        <div class="form-group">
+          <label for="peso">Peso</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="peso"
+              placeholder="70"
+              min="1"
+              max="500"
+              step="0.1"
+              aria-label="Peso em quilogramas"
+            />
+            <span class="input-unit">kg</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="altura">Altura</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="altura"
+              placeholder="1.75"
+              min="0.5"
+              max="3"
+              step="0.01"
+              aria-label="Altura em metros"
+            />
+            <span class="input-unit">m</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-calcular" onclick="calcularIMC()">
+        Calcular
+      </button>
+
+    </section>
+
+    <section class="resultado" id="resultado" aria-live="polite">
+
+      <div class="resultado-imc">
+        <span class="resultado-label">Seu IMC</span>
+        <p id="valor-imc" class="valor-imc">—</p>
+      </div>
+
+      <div class="resultado-classificacao">
+        <p id="classificacao" class="classificacao">Preencha os campos acima</p>
+      </div>
+
+      <div class="barra-imc" aria-hidden="true">
+        <div class="barra-faixas">
+          <div class="faixa faixa--baixo"  title="Abaixo do peso"></div>
+          <div class="faixa faixa--normal" title="Peso normal"></div>
+          <div class="faixa faixa--sobre"  title="Sobrepeso"></div>
+          <div class="faixa faixa--ob1"    title="Obesidade I"></div>
+          <div class="faixa faixa--ob2"    title="Obesidade II"></div>
+          <div class="faixa faixa--ob3"    title="Obesidade III"></div>
+        </div>
+        <div class="barra-marcador" id="marcador"></div>
+        <div class="barra-labels">
+          <span>15</span>
+          <span>18,5</span>
+          <span>25</span>
+          <span>30</span>
+          <span>35</span>
+          <span>40+</span>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="tabela-referencia">
+      <h2>Tabela de referência</h2>
+      <ul>
+        <li><span class="dot dot--baixo"></span><span class="faixa-nome">Abaixo do peso</span><span class="faixa-val">&lt; 18,5</span></li>
+        <li><span class="dot dot--normal"></span><span class="faixa-nome">Peso normal</span><span class="faixa-val">18,5 – 24,9</span></li>
+        <li><span class="dot dot--sobre"></span><span class="faixa-nome">Sobrepeso</span><span class="faixa-val">25 – 29,9</span></li>
+        <li><span class="dot dot--ob1"></span><span class="faixa-nome">Obesidade grau I</span><span class="faixa-val">30 – 34,9</span></li>
+        <li><span class="dot dot--ob2"></span><span class="faixa-nome">Obesidade grau II</span><span class="faixa-val">35 – 39,9</span></li>
+        <li><span class="dot dot--ob3"></span><span class="faixa-nome">Obesidade grau III</span><span class="faixa-val">≥ 40</span></li>
+      </ul>
+    </aside>
+
+    <p class="aviso">
+      ⚠ O IMC é uma referência geral. Consulte um profissional de saúde para avaliação completa.
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
